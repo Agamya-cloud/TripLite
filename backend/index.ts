@@ -6,7 +6,7 @@ import authRoutes from "./routes/auth";
 import tripRoutes from "./routes/trips";
 import expenseRoutes from "./routes/expenses";
 import checklistRoutes from "./routes/checklists";
-import itineraryRoutes from "./routes/itineraries";
+import itineraryRoutes from "./routes/itineraries";\nimport discoverRoutes from "./routes/discover";
 import { requireAuth } from "./auth";
 import { connectDatabase, isDatabaseReady } from "./db";
 
@@ -74,7 +74,7 @@ export function createServer() {
   app.use("/api/trips", requireDatabase, requireAuth, tripRoutes);
   app.use("/api/expenses", requireDatabase, requireAuth, expenseRoutes);
   app.use("/api/checklists", requireDatabase, requireAuth, checklistRoutes);
-  app.use("/api/itineraries", requireDatabase, requireAuth, itineraryRoutes);
+  app.use("/api/itineraries", requireDatabase, requireAuth, itineraryRoutes);\n  app.use("/api/discover", requireDatabase, requireAuth, discoverRoutes);
 
   app.use(
     (
