@@ -9,7 +9,7 @@ import Index from "./pages/Index";
 import Itinerary from "./pages/Itinerary";
 import TripLiteLayout from "./components/TripLiteLayout";
 import NotFound from "./pages/NotFound";
-import AuthPage from "./pages/Auth";
+import AuthPage from "./pages/Auth";\nimport DiscoverDestinations from "./pages/DiscoverDestinations";
 import {
   BudgetPage,
   ChecklistPage,
@@ -37,7 +37,7 @@ const App = () => (
             <Route path="/expenses" element={<ExpensesPage />} />
             <Route path="/checklist" element={<ChecklistPage />} />
             <Route path="/budget" element={<BudgetPage />} />
-            <Route path="/destinations" element={<DestinationsPage />} />
+            <Route path="/destinations" element={<DestinationsPage />} />\n            <Route path="/discover" element={<DiscoverDestinations />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Route>
           <Route path="*" element={<NotFound />} />
