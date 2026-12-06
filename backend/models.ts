@@ -139,6 +139,18 @@ const itinerarySchema = new Schema(
 );
 itinerarySchema.index({ userId: 1, updatedAt: -1 });
 
+const savedDestinationSchema = new Schema(
+  {
+    userId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
+    name: { type: String, required: true, trim: true, maxlength: 100 },
+    country: { type: String, trim: true, maxlength: 100, default: "" },
+    latitude: { type: Number, required: true, min: -90, max: 90 },
+    longitude: { type: Number, required: true, min: -180, max: 180 },
+  },
+  { timestamps: true },
+);
+savedDestinationSchema.index({ userId: 1, name: 1, country: 1 }, { unique: true });
+
 const model = (name: string, schema: Schema) =>
   (mongoose.models[name] as mongoose.Model<any> | undefined) ??
   mongoose.model<any>(name, schema);
@@ -147,4 +159,4 @@ export const User = model("User", userSchema);
 export const Trip = model("Trip", tripSchema);
 export const Expense = model("Expense", expenseSchema);
 export const ChecklistItem = model("ChecklistItem", checklistSchema);
-export const Itinerary = model("Itinerary", itinerarySchema);
+export const Itinerary = model("Itinerary", itinerarySchema);\nexport const SavedDestination = model("SavedDestination", savedDestinationSchema);
