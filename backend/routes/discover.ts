@@ -77,14 +77,17 @@ router.get("/places", (async (req, res) => {
   try {
     const cached = getCached(key);
     if (cached) return res.json({ data: cached });
-    const tags: Record<string, string> = {
-      all: '["tourism"~"attraction|museum|gallery|viewpoint"] ["amenity"~"restaurant|cafe"] ["natural"="beach"] ["leisure"="park"]',
-      attractions: '["tourism"="attraction"]', museums: '["tourism"="museum"]',
-      restaurants: '["amenity"="restaurant"]', cafes: '["amenity"="cafe"]',
-      beaches: '["natural"="beach"]', viewpoints: '["tourism"="viewpoint"]',
-      parks: '["leisure"="park"]', galleries: '["tourism"="gallery"]',
+    const filters: Record<string, string[]> = {
+      all: ['["tourism"~"attraction|museum|gallery|viewpoint"]','["amenity"~"restaurant|cafe"]','["natural"="beach"]','["leisure"="park"]'],
+      attractions: ['["tourism"="attraction"]'], museums: ['["tourism"="museum"]'],
+      restaurants: ['["amenity"="restaurant"]'], cafes: ['["amenity"="cafe"]'],
+      beaches: ['["natural"="beach"]'], viewpoints: ['["tourism"="viewpoint"]'],
+      parks: ['["leisure"="park"]'], galleries: ['["tourism"="gallery"]'],
     };
-    const query = `[out:json][timeout:10];(node(around:6000,${lat},${lon})${tags[category.data]};way(around:6000,${lat},${lon})${tags[category.data]};relation(around:6000,${lat},${lon})${tags[category.data]};);out center tags 60;`;
+    const selectors = filters[category.data].flatMap((filter) =>
+      ["node", "way", "relation"].map((kind) => `${kind}(around:6000,${lat},${lon})${filter};`),
+    ).join("");
+    const query = `[out:json][timeout:10];(${selectors});out center tags 60;`;
     const raw = await fetchJson("https://overpass-api.de/api/interpreter", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ data: query }) });
     const places = (raw.elements ?? []).map((item: any) => {
       const pLat = item.lat ?? item.center?.lat, pLon = item.lon ?? item.center?.lon, tags = item.tags ?? {};
