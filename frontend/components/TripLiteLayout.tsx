@@ -18,7 +18,7 @@ const navigation = [
   { label: "Budget", to: "/budget", icon: Wallet },
   { label: "Expenses", to: "/expenses", icon: Receipt },
   { label: "Checklist", to: "/checklist", icon: ListChecks },
-  { label: "Discover destinations", to: "/discover", icon: Compass },\n  { label: "Destinations", to: "/destinations", icon: MapPin },
+  { label: "Discover destinations", to: "/discover", icon: Compass },\n  { label: "Travel inspiration", to: "/destinations", icon: MapPin },
   { label: "Itinerary planner", to: "/itinerary", icon: Map },
   { label: "Settings / profile", to: "/settings", icon: Settings },
 ];
